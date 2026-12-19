@@ -14,7 +14,7 @@
       overflow-x: hidden;
     }
 
-      .container {
+     .container {
       max-width: 900px;
       margin: 0 auto;
       padding: 40px 20px 80px;
@@ -151,30 +151,41 @@
       margin-bottom: 20px;
     } 
 
-    .secret-entry {
-      text-align: center;
-      margin-top: 50px;
-      opacity: 0.85;
-    }
-    
-    .secret-entry img {
-      width: 100%;
-      max-width: 260px;
-      border-radius: 8px;
-      transition: 0.3s ease;
-    }
-    
-    .secret-entry img:hover {
-      opacity: 0.8;
-      transform: scale(1.02);
-    }
-    
-    .secret-entry p {
-      font-size: 0.85rem;
-      color: #ccb59a;
-    }
+ .secret-entry {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 50px;
+  opacity: 0.85;
+}
 
-    
+.secret-entry > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 200px;
+}
+
+.secret-entry img {
+  width: 100%;
+  max-width: 260px;
+  border-radius: 8px;
+  transition: 0.3s ease;
+  display: block;
+}
+
+.secret-entry img:hover {
+  opacity: 0.8;
+  transform: scale(1.02);
+}
+
+.secret-entry p {
+  font-size: 0.85rem;
+  color: #ccb59a;
+  margin-top: 8px;
+  text-align: center;
+}
 /* お知らせコーナー */
 .news-section {
   margin: 30px 0 40px;
@@ -226,6 +237,11 @@
   font-weight: bold;
   margin-left: 8px;
 }
+
+/*.museum-image {
+  transform: translate(40px, 50px);
+}*/
+    
   </style>
 </head>
 <body>
@@ -451,12 +467,38 @@
 
 </section>
 
-    <section class="secret-entry">
-          <a href="access.html">
-            <img src="secret-note.png" alt="研究ノート" />
-          </a>
-          <p>研究ノート</p>
-        </section>
+     <section class="secret-entry">
+
+  <div>
+    <a href="access.html">
+      <img src="3-1.png" alt="商品ポップ" />
+    </a>
+    <p>コースターのポップ案1</p>
+  </div>
+
+  <div>
+    <a>
+      <img src="3-2.png"/>
+      <p>コースターのポップ案2</p>
+    </a>
+  </div>
+
+  <div>
+    <a>
+      <img src="3-3.png"/>
+      <p>コースターのポップ案3</p>
+    </a>
+  </div>
+
+  
+
+  <div class="museum-image">
+  <a>
+    <img src="4-2.png" alt="北海道大学総合博物館" />
+  </a>
+</div>
+
+</section>
     
 
     <footer>
