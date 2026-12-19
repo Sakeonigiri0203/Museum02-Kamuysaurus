@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Researcher's Quiz</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #2f2925;
+      color: #f3e6d3;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.8;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 30px auto;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #e6c8a0;
+    }
+
+    .question {
+      margin-bottom: 22px;
+    }
+
+    .question label {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      max-width: 180px;
+      box-sizing: border-box;
+      padding: 10px;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      border: 1px solid #d9b991;
+      background: #f3e6d3;
+      color: #2f2925;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin-top: 25px;
+      border: none;
+      border-radius: 999px;
+      background: #d9b991;
+      color: #2f2925;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    #message {
+      text-align: center;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    .back {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    a {
+      color: #d9b991;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <h1>研究者のための確認試験</h1>
+
+    <section class="card">
+      <p>
+        ここまでたどり着いたあなたへ。<br>
+        以下の8問に挑戦してください。
+      </p>
+
+      <p>
+        それぞれの答えを数字で入力してください。
+        8問の答えを順番につなげると、扉を開くための数字になります。
+      </p>
+    </section>
+
+    <section class="card">
+
+      <form id="quizForm">
+
+        <div class="question">
+          <label>第1問：北海道大学総合博物館は北10条西何丁目にありますか？</label>
+          <input type="number" id="q1" min="0" required>
+        </div>
+
+        <div class="question">
+          <label>第2問：北海道大学総合博物館の入場料はいくらですか？（無料の場合は0）</label>
+          <input type="number" id="q2" min="0" required>
+        </div>
+
+        <div class="question">
+          <label>第3問：この博物館の展示は何階までありますか？</label>
+          <input type="number" id="q3" min="0" required>
+        </div>
+
+        <div class="question">
+          <label>第4問：このコースターの厚みは約何ミリですか？</label>
+          <input type="number" id="q4" min="0" required>
+        </div>
+
+        <div class="question">
+          <label>第5問：北海道大学総合博物館は、通常午後何時まで開館していますか？</label>
+          <input type="number" id="q5" min="0" required>
+        </div>
+
+        <div class="question">
+          <label>第6問：WEBページの制作に記載されているメンバーの所属先は全部で何種類ですか？</label>
+          <input type="number" id="q6" min="0" required>
+        </div>
+
+        <div class="question">
+          <label>第7問：北海道大学総合博物館は通常、週に何日休館しますか？</label>
+          <input type="number" id="q7" min="0" required>
+        </div>
+
+        <div class="question">
+          <label>第8問：このコースターのデザインのもととなったデザイン画像は、完成品の画像も含めて上から何番目ですか？</label>
+          <input type="number" id="q8" min="0" required>
+        </div>
+
+        <button type="submit">答え合わせ</button>
+
+      </form>
+
+      <p id="message"></p>
+
+    </section>
+
+    <div class="back">
+      <a href="index.html">解説ページに戻る</a>
+    </div>
+
+  </div>
+
+  <script>
+    const correctAnswers = [
+      "8",
+      "0",
+      "3",
+      "5",
+      "5",
+      "3",
+      "1",
+      "9"
+    ];
+
+    document.getElementById("quizForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      let enteredCode = "";
+
+      for (let i = 1; i <= 8; i++) {
+        const answer = document.getElementById("q" + i).value.trim();
+
+        if (answer === "") {
+          document.getElementById("message").textContent =
+            "すべての問題に回答してください。";
+          return;
+        }
+
+        enteredCode += answer;
+      }
+
+      const correctCode = correctAnswers.join("");
+
+      if (enteredCode === correctCode) {
+        document.getElementById("message").textContent =
+          "正解です！扉が開きます……";
+
+        setTimeout(function() {
+          window.location.href = "secret.html";
+        }, 1000);
+
+      } else {
+        document.getElementById("message").textContent =
+          "残念！答えをもう一度確認してください。";
+      }
+    });
+  </script>
+
+</body>
+</html>
