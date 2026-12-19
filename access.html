@@ -2,8 +2,11 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dseg7-classic@5.3.1/index.css">
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Researcher's Quiz</title>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Researcher's Quiz</title>
 
@@ -341,9 +344,9 @@
       <!-- 正解数の表示 -->
       <div class="score-panel">
 
-        <div class="score-title">正解数</div>
+        <!--div class="score-title">正解数</div-->
 
-        <div class="score-number" id="scoreNumber">0</div>
+        <div class="score-number" id="scoreNumber">-</div>
 
         <div class="score-total">/ 8 問</div>
 
@@ -378,13 +381,13 @@
   <input
     type="text"
     id="nickname"
-    maxlength="15"
+    maxlength="33"
     placeholder="例：アンモナイト博士"
     style="max-width: 300px; width: 100%; margin-top: 8px;"
   >
 
   <p style="font-size: 0.85rem; color: #ccb59a;">
-    ※ニックネームは15文字以内で入力してください。
+    ※ニックネームは33文字以内で入力してください。
   </p>
 
   <button type="button" id="downloadPNG">
@@ -398,7 +401,8 @@
   <p id="certificateMessage"></p>
 
   <a class="button" href="secret.html">
-    認定証は発行しないで、限定コンテンツへ進む
+     ボーナスコンテンツへ進む<br>
+    ※認定証を発行したい場合は、先にダウンロードしてからここを押してください。
   </a>
 
 </div>
@@ -407,7 +411,9 @@
 </section>
 
     <div class="back">
-      <a href="index.html">解説ページに戻る</a>
+     <a class="button" href="index.html">
+    ← 解説ページに戻る
+  </a>
     </div>
 
   </div>
@@ -449,26 +455,27 @@ document.getElementById("quizForm").addEventListener("submit", function(event) {
     scoreNumber.classList.add("success");
 
     document.getElementById("message").textContent =
-      "全問正解です！発掘マスター認定！";
+      "全問正解です！！";
 
     // 認定証の入力画面を表示
     document.getElementById("certificateArea").style.display = "block";
 
-    // クイズの再回答を防止
-    document.getElementById("quizForm").style.display = "none";
+   // 回答欄と答え合わせボタンだけを隠す
+    document.querySelector(".answer-area").style.display = "none";
+    document.querySelector('#quizForm button[type="submit"]').style.display = "none";
 
     // 認定証の入力画面まで移動
     document.getElementById("certificateArea").scrollIntoView({
       behavior: "smooth"
     });
 
-  } else {
+  } /*else {
 
     document.getElementById("message").textContent =
       "残念！8問中、正解は " + correctCount +
       " 問です。もう一度挑戦してください！";
 
-  }
+  }*/
 });
 
 
@@ -489,8 +496,15 @@ function createCertificate() {
 
   const ctx = canvas.getContext("2d");
 
-  // 背景
-  ctx.fillStyle = "#f3e6d3";
+ 
+  // 背景（黄色系グラデーション）
+  const gradient = ctx.createLinearGradient(0, 0, 1200, 850);
+  
+  gradient.addColorStop(0, "#fff4c2");
+  gradient.addColorStop(0.5, "#f5e6a8");
+  gradient.addColorStop(1, "#ead18a");
+  
+  ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, 1200, 850);
 
   // 外枠
@@ -506,24 +520,19 @@ function createCertificate() {
   // タイトル
   ctx.textAlign = "center";
   ctx.fillStyle = "#5a321f";
-  ctx.font = "bold 64px sans-serif";
-  ctx.fillText("隠し要素到達認定証【１】", 600, 190);
+  ctx.font = "bold 48px sans-serif";
+  ctx.fillText("隠しコンテンツ　到達認定証【１】", 600, 180);
 
   // 飾り線
   ctx.strokeStyle = "#b58b5e";
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(220, 235);
-  ctx.lineTo(980, 235);
+  ctx.moveTo(220, 225);
+  ctx.lineTo(980, 225);
   ctx.stroke();
 
   // ニックネーム
-  ctx.fillStyle = "#3b2b21";
-  ctx.font = "36px sans-serif";
-  ctx.fillText("次の者は、すべての謎を解き明かしたことをここに認定します。", 600, 340);
-
-  // 長い名前にも対応
-  let nameFontSize = 66;
+  let nameFontSize = 55;
   ctx.font = "bold " + nameFontSize + "px sans-serif";
 
   while (ctx.measureText(nickname).width > 850 && nameFontSize > 32) {
@@ -532,14 +541,14 @@ function createCertificate() {
   }
 
   ctx.fillStyle = "#8b3d2e";
-  ctx.fillText(nickname + " 殿", 600, 470);
+  ctx.fillText(nickname + " 殿", 600, 320);
 
   // 認定文
   ctx.fillStyle = "#3b2b21";
   ctx.font = "32px sans-serif";
-  ctx.fillText("上の者は、隠し要素を発見し、", 600, 565);
-  ctx.fillText("８問すべてのクイズに正解し、隠しコンテンツまで到達しました。", 600, 615);
-  ctx.fillText("よって、これを称します。", 600, 665);/*右の成分は前の文の数字から変える。*/
+  ctx.fillText("上の者は、解説ページから隠し要素を発見し、", 600, 420);
+  ctx.fillText("８問すべてのクイズに正解し、隠しコンテンツまで到達しました。", 600, 470);
+  ctx.fillText("よって、これを賞します。", 600, 520);
 
   // 日付
   const today = new Date();
@@ -550,12 +559,13 @@ function createCertificate() {
   });
 
   ctx.font = "30px sans-serif";
-  ctx.fillText("認定日：" + dateText, 600, 710);
+  ctx.fillText("認定日：" + dateText, 600, 620);
 
   // 発行元
   ctx.font = "24px sans-serif";
   ctx.fillStyle = "#6b3e27";
-  ctx.fillText("北海道大学総合博物館限定・発掘ラバーコースター", 600, 760);
+  ctx.fillText("2025年度（令和7年度）北海道大学総合博物館　学生企画", 600, 700);
+  ctx.fillText("北海道大学総合博物館限定・発掘！ラバーコースター制作グループ", 600, 740);
 
   return canvas;
 }
@@ -569,7 +579,7 @@ document.getElementById("downloadPNG").addEventListener("click", function() {
   if (!canvas) return;
 
   const link = document.createElement("a");
-  link.download = "発掘マスター認定証.png";
+  link.download = "Acceptance[2].png";
   link.href = canvas.toDataURL("image/png");
   link.click();
 
@@ -596,7 +606,7 @@ document.getElementById("downloadPDF").addEventListener("click", function() {
   });
 
   pdf.addImage(imageData, "PNG", 0, 0, 297, 210);
-  pdf.save("発掘マスター認定証.pdf");
+  pdf.save("Acceptance[2].pdf");
 
   document.getElementById("certificateMessage").textContent =
     "認定証をPDFでダウンロードしました！";
